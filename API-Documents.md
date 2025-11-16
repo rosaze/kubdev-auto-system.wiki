@@ -1,22 +1,12 @@
 # KubeDev Auto System - API 문서
 
-# KubeDev Auto System - API 명세서
-
 ## 개요 
 
-K8s 기반 자동 개발 환경 프로비저닝 시스템의 완전한 API 명세서입니다.
+K8s 기반 자동 개발 환경 프로비저닝 시스템의 API 명세서입니다.
 
 **기본 URL**: `http://localhost:8000/api/v1`
 **Swagger UI**: `http://localhost:8000/docs`
 **ReDoc**: `http://localhost:8000/redoc`
-
-### 기능 
-
-1. ** Dockerfile 자동 생성**: 코딩 지식 없이 스택 설정만으로 완전한 개발환경 생성
-2. ** 대량 병렬 처리**: 200명 동시 생성, 세마포어로 안정성 보장
-3. ** 자동 리소스 관리**: ResourceQuota로 과부하 방지, 8시간 자동 만료
-4. ** 원클릭 운영**: Admin 대시보드에서 클릭 한 번으로 모든 관리
-5. ** 실시간 모니터링**: K8s 메트릭 실시간 조회, 자동 알림
 
 ##  인증
 
@@ -48,13 +38,6 @@ POST /environments/
   "expires_at": "2024-12-31T23:59:59Z"
 }
 ```
-
-**자동 수행 작업**:
-- ✅ K8s Namespace 생성
-- ✅ **ResourceQuota 자동 생성** (CPU: 1core, Memory: 2GB, Pod: 5개 제한)
-- ✅ Deployment, Service, Ingress 생성
-- ✅ Git 저장소 자동 클론 (Init Container)
-- ✅ 웹 IDE (VS Code Server) 배포
 
 ### 2. 환경 목록 조회
 ```bash
@@ -205,7 +188,7 @@ GET /admin/alerts
 }
 ```
 
-## 👤 Admin 대시보드 API
+## Admin 대시보드 API
 
 ### 1. 전체 현황 요약
 ```bash
@@ -688,12 +671,3 @@ curl -X DELETE "http://localhost:8000/api/v1/admin/users/batch?prefix=bootcamp20
 | **자동 만료 시간** | 8시간 (설정 가능) |
 | **지원 언어** | 4개 (Node.js, Python, Java, Go) |
 | **지원 프레임워크** | 15+ 개 |
-
-###  **자동화 효과**
-
-| 항목 | 수동 작업 | 자동화 시스템 | 개선율 |
-|------|----------|-------------|-------|
-| **개발자 1명 설정** | 30분-1시간 | 3-5초 | **600-1200배** |
-| **부트캠프 100명 설정** | 50-100시간 | 5-10분 | **300-1200배** |
-| **환경 일관성** | 불일치 빈발 | 100% 동일 | **완벽** |
-| **리소스 관리** | 수동 모니터링 | 자동 제한/정리 | **무인 운영** |
