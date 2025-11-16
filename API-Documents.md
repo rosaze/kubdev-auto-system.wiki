@@ -152,7 +152,7 @@ GET /admin/overview
 GET /admin/environments
 ```
 
-**🎯 핵심 기능**: K8s에서 **실시간 상태**를 조회하여 다음 정보 제공:
+** 핵심 기능**: K8s에서 **실시간 상태**를 조회하여 다음 정보 제공:
 - Pod 상태 (Running/Pending/Failed)
 - **ResourceQuota 사용률** (CPU 65%, Memory 78% 등)
 - 네임스페이스별 리소스 현황
@@ -231,7 +231,7 @@ POST /auth/api-keys
 }
 ```
 
-## 🚀 자동화 플로우 예시
+## 자동화 플로우 예시
 
 ### 신입 개발자 온보딩 시나리오
 
@@ -310,5 +310,3 @@ kubectl get resourcequota -n lisa-project-a
 - **통합 모니터링**: 모든 환경 상태 한눈에 확인
 - **리소스 효율화**: 비효율적 사용 패턴 식별
 - **자동 정리**: 만료된 환경 자동 삭제
-
-이 시스템은 **백엔드 자체가 자원 관리자**로 동작하며, Admin 대시보드는 이를 **조종하는 조종석** 역할을 합니다.
